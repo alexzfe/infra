@@ -119,3 +119,18 @@ apps:
     hosts:
       prod: wishlist.xlobax.com
       staging: wishlist-staging.xlobax.com
+
+  - name: superlatives
+    image: ghcr.io/alexzfe/officesuperlatives
+    # The office superlatives ballot (shenferrer/officesuperlatives): one small Node server with its nominees,
+    # ballots and settings in one JSON file under /data. Short-lived; built and deployed by hand, no release workflow.
+    port: 3000
+    health_path: /
+    volume: /data
+    # ADMIN_KEY=<the organizer password>, written on the box by hand (root, 0600): this repo is public.
+    env_file: superlatives.env
+    env:
+      SECURE_COOKIES: "1"
+    hosts:
+      prod: superlatives.xlobax.com
+      staging: superlatives-staging.xlobax.com
