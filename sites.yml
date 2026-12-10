@@ -131,7 +131,6 @@ apps:
     env_file: superlatives.env
     env:
       SECURE_COOKIES: "1"
-    backup: [cat, /data/data.json]
     hosts:
       prod: superlatives.xlobax.com
       staging: superlatives-staging.xlobax.com
